@@ -1,0 +1,87 @@
+Manual de escaneo de vulnerabilidades V1.0
+
+Paso 1. Definir el alcance y la autorización
+
+Asegúrese de contar con la autorización por escrito (contrato, acuerdo o configuración de laboratorio).
+
+Defina qué rangos de IP o dominios están dentro del alcance.
+
+Todo lo que esté fuera de ese alcance es ilegal.
+
+Paso 2. Escaneo y reconocimiento de red
+
+Aquí es donde se mapea la superficie de ataque.
+
+Herramientas comunes en Kali Linux:
+
+Nmap: el más utilizado.
+
+nmap -sS -sV -O <ip-objetivo>
+
+-sS → escaneo SYN oculto
+
+-sV → detección de servicios y versiones
+
+-O → detección de SO
+
+Netdiscover: descubrimiento pasivo de red , como parametros de 
+entrada se coloca el rango de ips a escanear(ideal si no conoce la subred).
+
+netdiscover -r 192.168.1.0/24
+
+Masscan: escáner de puertos muy rápido.
+
+masscan 192.168.1.0/24 -p1-65535 --rate=1000
+
+Paso 3. Enumeración
+
+Una vez que encuentre hosts activos y puertos abiertos, enumere:
+
+Nikto: para servidores web.
+
+Enum4linux: para recursos compartidos SMB.
+
+Comprobación de SNMP, búsqueda ldap, etc.
+
+Paso 4. Análisis de vulnerabilidades
+
+OpenVAS / Greenbone Vulnerability Manager
+
+Nessus (edición comunitaria)
+
+Estas herramientas buscan CVE conocidos y configuraciones incorrectas.
+
+Paso 5. Explotación (solo con permiso)
+
+Use Metasploit Framework para una explotación controlada.
+
+msfconsole
+
+Buscar módulos con:
+
+search smb
+
+Si solo estás practicando, prueba con máquinas virtuales vulnerables:
+
+Metasploitable 2
+
+DVWA (Damn Vulnerable Web App)
+
+OWASP Juice Shop
+
+Paso 6. Informes
+
+Documenta todo lo que hiciste (análisis, hallazgos, vulnerabilidades).
+
+Sugiere mitigaciones (parches, reglas de firewall, autenticación robusta).
+
+
+Referencias:
+EC-Council. "Certified Ethical Hacker (CEH) v12."
+https://www.eccouncil.org/train-certify/certified-ethical-hacker-ceh/
+
+Kali Linux Documentation – "Penetration Testing Methodology." Offensive Security.
+https://www.kali.org/docs/introduction/penetration-testing-methodology/
+
+MITRE. "Common Vulnerabilities and Exposures (CVE)."
+https://cve.mitre.org/
